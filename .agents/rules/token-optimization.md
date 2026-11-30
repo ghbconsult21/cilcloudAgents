@@ -10,7 +10,7 @@
 | Acción | 🟢 Correcto (Bajo Consumo) | 🔴 Incorrecto (Alto Consumo) |
 | :--- | :--- | :--- |
 | **Ubicar código** | `grep -rn` / `rg` + leer solo el rango de líneas afectado | Abrir archivos completos de cientos de líneas |
-| **Consultar BD** | Buscar en `cicloud_agentes/docs/01-base-de-datos/` | Leer decenas de clases en `DbModel/CICLOUD/*.cs` |
+| **Consultar BD** | Buscar en `cilcloudAgents/docs/01-base-de-datos/` | Leer decenas de clases en `DbModel/CICLOUD/*.cs` |
 | **Ubicar endpoints** | Revisar `docs/02-contratos-api/README.md` | Listar y abrir todos los Controllers de `CicloudBE` |
 | **Estado Git** | `git status -s` y `git diff --stat` | `git diff` completo sobre archivos generados o lockfiles |
 

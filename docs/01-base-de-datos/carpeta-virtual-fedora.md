@@ -30,7 +30,7 @@ En IIS se usa un *Virtual Directory*; en Fedora con **Apache (`httpd`)** su equi
 > [!TIP]
 > **Instalación automática en 1 comando:** ejecuta el script incluido en este repositorio (crea carpetas en `/srv/cicloud`, configura permisos, aplica SELinux, crea el `.conf` y valida HTTP `200`):
 > ```bash
-> bash /home/flehuar/Proyectos/CICLOUD/cicloud_agentes/scripts/configurar-apache-fedora.sh
+> bash /home/flehuar/Proyectos/CICLOUD/cilcloudAgents/scripts/configurar-apache-fedora.sh
 > ```
 > 📄 Ver script: [**`scripts/configurar-apache-fedora.sh`**](../../scripts/configurar-apache-fedora.sh)
 

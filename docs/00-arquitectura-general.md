@@ -45,7 +45,7 @@ flowchart LR
 | 💻 **`CIcloudFEAngular`** | Administración web de personal, programación mensual, catálogos y reportes | `Standalone Page` + `Signals` ➔ `Service` ➔ `auth-interceptor` | Angular 20, PrimeNG 20, TailwindCSS 4, Sakai (Claro/Oscuro) |
 | 📱 **`cicloud_movil`** | App móvil multiplataforma de marcaciones, horarios y consultas del empleado | `@Composable` ➔ `ViewModel` (`StateFlow`) ➔ `Repository` ➔ `Ktor` | Kotlin 2.x, Compose MP, Koin DI, Ktor, `kotlinx.serialization` |
 | 🔧 **`CIcloudMapearDatabase`** | Sincronización de entidades C# desde SQL Server (*Database-First*) | `SQL Server` ➔ `MapearBaseDatos` ➔ `CicloudBE/DbModel` | .NET 8, EF Core Design / SqlServer |
-| 🤖 **`cicloud_agentes`** | Orquestación IA, control de consumo de tokens, skills y documentación | Índice central ➔ Reglas del repo destino ➔ Ejecución quirúrgica | Markdown, Antigravity Rules & Skills, SQL/Bash helpers |
+| 🤖 **`cilcloudAgents`** | Orquestación IA única, control de consumo de tokens, skills y documentación | Raíz orquestadora ➔ Reglas del repo destino ➔ Ejecución quirúrgica | Markdown, Antigravity Rules & Skills, SQL/Bash helpers |
 
 ---
 

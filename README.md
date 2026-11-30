@@ -1,8 +1,13 @@
-# 🚀 CICLOUD Agentes — Centro de Control y Documentación
+# 🚀 `cilcloudAgents` — Centro de Control y Documentación CICLOUD
 
-<span style="background:#1d4ed8;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">.NET 8 Web API</span> <span style="background:#be123c;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">Angular 20 + PrimeNG 20</span> <span style="background:#6d28d9;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">Kotlin Multiplatform</span> <span style="background:#047857;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">SQL Server Multitenant</span> <span style="background:#b45309;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">Antigravity Hub</span>
+<span style="background:#1d4ed8;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">.NET 8 Web API</span> <span style="background:#be123c;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">Angular 20 + PrimeNG 20</span> <span style="background:#6d28d9;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">Kotlin Multiplatform</span> <span style="background:#047857;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">SQL Server Multitenant</span> <span style="background:#b45309;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">Orquestador Único</span>
 
-Repositorio central de **orquestación de agentes, reglas de ahorro de tokens, skills multi-proyecto y documentación técnica** para administrar todo el ecosistema **CICLOUD** desde un único punto de verdad.
+Repositorio raíz de **orquestación de agentes, reglas de ahorro de tokens, skills multi-proyecto y documentación técnica** desde donde se gobierna todo el ecosistema **CICLOUD**.
+
+> [!TIP]
+> **Cómo iniciar siempre desde `cilcloudAgents`:**
+> - Abre [**`cicloud.code-workspace`**](./cicloud.code-workspace) *(File ➔ Open Workspace from File)* para trabajar con **`cilcloudAgents` como raíz primaria** y acceso directo a los otros 4 repositorios.
+> - También existen enlaces simbólicos directos en `/home/flehuar/Proyectos/CICLOUD/{AGENTS.md,.agents}` que apuntan físicamente a esta carpeta, garantizando **cero archivos duplicados** sin importar cómo abras el proyecto.
 
 ---
 
@@ -22,7 +27,7 @@ Repositorio central de **orquestación de agentes, reglas de ahorro de tokens, s
 
 ---
 
-## 🗂️ Ecosistema Administrado (`/home/flehuar/Proyectos/CICLOUD/`)
+## 🗂️ Ecosistema Administrado desde `cilcloudAgents/`
 
 | Repositorio | Rol Principal | Stack Clave | Estado Reglas IA |
 | :--- | :--- | :--- | :---: |
@@ -33,10 +38,7 @@ Repositorio central de **orquestación de agentes, reglas de ahorro de tokens, s
 
 ---
 
-## 🤖 Skills y Automatización Incluidas
-
-> [!NOTE]
-> Al abrir el workspace raíz en `/home/flehuar/Proyectos/CICLOUD`, el puente `.agents/skills.json` (**Opción A**) carga estas skills bajo demanda sin consumir tokens cuando no se usan:
+## 🤖 Skills Incluidas (`.agents/skills/`)
 
 | Skill | Propósito | Archivo |
 | :--- | :--- | :--- |

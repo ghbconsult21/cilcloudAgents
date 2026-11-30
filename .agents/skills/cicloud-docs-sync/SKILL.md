@@ -2,7 +2,7 @@
 name: cicloud-docs-sync
 description: >-
   Use this skill when updating or creating Markdown documentation inside
-  cicloud_agentes/docs/ after architecture changes, new API endpoints,
+  cilcloudAgents/docs/ after architecture changes, new API endpoints,
   database schema updates, or technical decisions (ADRs).
 ---
 
@@ -10,7 +10,7 @@ description: >-
 
 <span style="background:#6d28d9;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.8em;font-weight:700">Diseño Ejecutivo</span> <span style="background:#047857;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.8em;font-weight:700">Bajo Consumo de Tokens</span>
 
-Mantiene `cicloud_agentes/docs/` visualmente uniforme, claro y compacto.
+Mantiene `cilcloudAgents/docs/` visualmente uniforme, claro y compacto.
 
 ---
 
@@ -26,7 +26,7 @@ Mantiene `cicloud_agentes/docs/` visualmente uniforme, claro y compacto.
 
 ## 🗺️ Mapa de Actualización
 
-| Tipo de Cambio | Archivo a Actualizar en `cicloud_agentes/docs/` |
+| Tipo de Cambio | Archivo a Actualizar en `cilcloudAgents/docs/` |
 | :--- | :--- |
 | Cambio de arquitectura o nuevo servicio | [`00-arquitectura-general.md`](../../../docs/00-arquitectura-general.md) |
 | Tabla, columna, vista, SP, función o trigger | [`01-base-de-datos/`](../../../docs/01-base-de-datos/README.md) *(archivo específico + índice)* |

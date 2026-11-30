@@ -3,7 +3,7 @@ name: cicloud-verify-all
 description: >-
   Use this skill when verifying builds, tests, or git status across one or more
   CICLOUD repositories (CicloudBE, CIcloudFEAngular, cicloud_movil,
-  CIcloudMapearDatabase, cicloud_agentes) with minimal terminal output.
+  CIcloudMapearDatabase, cilcloudAgents) with minimal terminal output.
 ---
 
 # ✅ CICLOUD — Verificación Multi-Proyecto (Salida Compacta)
@@ -29,12 +29,13 @@ description: >-
 ## 🔍 Auditoría Consolidada de Git (5 Repositorios)
 
 ```bash
-for r in cicloud_agentes CicloudBE CIcloudFEAngular cicloud_movil CIcloudMapearDatabase; do
+for r in cilcloudAgents CicloudBE CIcloudFEAngular cicloud_movil CIcloudMapearDatabase; do
   echo "=== $r ==="; git -C "/home/flehuar/Proyectos/CICLOUD/$r" status -s
 done
 ```
 
 ## 🛡️ Checklist Final
-- [ ] **Seguridad:** ningún secreto, `.env` ni `.bak` listado en `git status -s`.
+- [ ] **Seguridad Git:** ningún secreto, `.env` ni `.bak` listado en `git status -s`.
+- [ ] **Seguridad Código:** endpoints nuevos con `[Authorize]`, identidad tomada de `ClaimsConstants` (anti-IDOR), SPs parametrizados y rutas FE con `authGuard`.
 - [ ] **Idioma:** mensajes, etiquetas y comentarios nuevos en **español**.
 - [ ] **Arquitectura:** sin nombres de BD hardcodeados ni entidades `DbModel` expuestas en API.

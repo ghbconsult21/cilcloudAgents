@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Configura la carpeta física y carpeta virtual /ArchivoCicloud en Fedora (httpd)
-# Uso: bash /home/flehuar/Proyectos/CICLOUD/cicloud_agentes/scripts/configurar-apache-fedora.sh
+# Uso: bash /home/flehuar/Proyectos/CICLOUD/cilcloudAgents/scripts/configurar-apache-fedora.sh
 # ==============================================================================
 set -euo pipefail
 

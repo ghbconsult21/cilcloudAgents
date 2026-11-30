@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "🤖 cilcloudAgents (Orquestador)",
+      "path": "."
+    },
+    {
+      "name": "🛡️ CicloudBE (.NET 8 API)",
+      "path": "../CicloudBE"
+    },
+    {
+      "name": "💻 CIcloudFEAngular (Angular 20)",
+      "path": "../CIcloudFEAngular"
+    },
+    {
+      "name": "📱 cicloud_movil (Kotlin MP)",
+      "path": "../cicloud_movil"
+    },
+    {
+      "name": "🔧 CIcloudMapearDatabase (EF Scaffold)",
+      "path": "../CIcloudMapearDatabase"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/bin": true,
+      "**/obj": true,
+      "**/.angular": true,
+      "**/node_modules": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/bin": true,
+      "**/obj": true,
+      "**/.angular": true,
+      "**/build": true,
+      "**/.gradle": true,
+      "**/package-lock.json": true
+    }
+  }
+}

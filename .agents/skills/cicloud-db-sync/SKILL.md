@@ -3,7 +3,7 @@ name: cicloud-db-sync
 description: >-
   Use this skill when syncing SQL Server schema changes from CICLOUD_HSP_REG_AYACUCHO
   or GhbClientes into CIcloudMapearDatabase, CicloudBE/DbModel, or updating the
-  database Markdown documentation in cicloud_agentes/docs/01-base-de-datos/.
+  database Markdown documentation in cilcloudAgents/docs/01-base-de-datos/.
 ---
 
 # 🔄 CICLOUD — Sincronización y Mapeo de Base de Datos

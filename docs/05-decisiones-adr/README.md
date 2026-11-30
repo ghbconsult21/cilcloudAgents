@@ -12,4 +12,4 @@ Bitácora concisa de las decisiones estructurales adoptadas para el ecosistema *
 
 | Código | Fecha | Título de la Decisión | Estado |
 | :---: | :---: | :--- | :---: |
-| [**ADR-001**](./ADR-001-centro-de-control-cicloud-agentes.md) | `2026-11-30` | **Centro de control `cicloud_agentes`, puente raíz Opción A y mapeo canónico de BD para ahorro de tokens** | <span style="background:#047857;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.8em;font-weight:700">🟢 Aceptada</span> |
+| [**ADR-001**](./ADR-001-centro-de-control-cicloud-agentes.md) | `2026-11-30` | **Orquestador único desde `cilcloudAgents` y mapeo canónico de BD para ahorro de tokens** | <span style="background:#047857;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.8em;font-weight:700">🟢 Aceptada</span> |
