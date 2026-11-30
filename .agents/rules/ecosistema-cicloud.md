@@ -1,0 +1,15 @@
+# 🛡️ Reglas Transversales — Ecosistema CICLOUD
+
+> [!NOTE]
+> Estas reglas aplican a toda tarea que involucre uno o más proyectos de CICLOUD. Las reglas propias de cada tecnología residen en el `AGENTS.md` de su repositorio.
+
+---
+
+## 📋 Matriz de Reglas Innegociables
+
+| Ámbito | Regla Estricta | Verificación |
+| :--- | :--- | :--- |
+| 🔀 **Multitenancy** | Toda petición HTTP resuelve su BD mediante la cabecera **`Institucion: <id>`** (`API/dataBase.json`). **Prohibido** hardcodear nombres de BD. | Angular (`auth-interceptor.ts`) y Móvil (`NetworkClient.kt`) la inyectan automáticamente. |
+| 🔌 **Contratos API** | **Nunca** exponer entidades de `DbModel` en respuestas HTTP; usar DTOs en `Model/RequestResponse` + AutoMapper. | Sincronizar cambios con `CIcloudFEAngular/src/app/models/` y `cicloud_movil/.../models/` (`@Serializable`). |
+| 🇪🇸 **Idioma** | Toda UI, mensajes (`TitleMessage`, `TextMessage`), validaciones, comentarios y docs nuevos van en **español**. | Revisar textos visibles antes de finalizar. |
+| 🔐 **Seguridad y Git** | Los **5 directorios son repositorios `.git` independientes**. Prohibido commitear contraseñas, `.env` o `.bak/.mdf/.ldf`. | Usar siempre placeholders (`<SQL_PASSWORD>`) y no alterar repos ajenos a la tarea. |
