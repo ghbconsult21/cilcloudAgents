@@ -37,4 +37,5 @@ Todo el gobierno de agentes, reglas transversales, skills y documentación parte
 | 🔌 **Contratos API** | [`docs/02-contratos-api/README.md`](./docs/02-contratos-api/README.md) | Mapeo de controladores BE ↔ servicios FE/Móvil |
 | 📦 **Proyectos** | [`docs/04-proyectos/README.md`](./docs/04-proyectos/README.md) | Fichas técnicas y comandos de compilación |
 | 📐 **ADRs** | [`docs/05-decisiones-adr/README.md`](./docs/05-decisiones-adr/README.md) | Decisiones arquitectónicas |
+| 📋 **Planes Activos** | [`docs/plans/README.md`](./docs/plans/README.md) | Planes de implementación e issues **SonarQube** (`docs/plans/sonar/`) |
 | 🛠️ **Skills** | `.agents/skills/*/SKILL.md` | `cicloud-fullstack-feature` · `cicloud-db-sync` · `cicloud-docs-sync` · `cicloud-verify-all` |

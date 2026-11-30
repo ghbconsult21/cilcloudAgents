@@ -24,6 +24,7 @@ Repositorio raíz de **orquestación de agentes, reglas de ahorro de tokens, ski
 | 🔌 **Contratos API** | Mapa cruzado de 35 módulos Backend ↔ Servicios Angular ↔ Móvil | [**Abrir**](./docs/02-contratos-api/README.md) |
 | 📦 **Fichas de Proyectos** | Stack tecnológico, convenciones y comandos rápidos de los 4 repositorios | [**Abrir**](./docs/04-proyectos/README.md) |
 | 📐 **Decisiones (ADRs)** | Registro histórico de decisiones arquitectónicas del ecosistema | [**Abrir**](./docs/05-decisiones-adr/README.md) |
+| 📋 **Planes de Implementación** | Planes incrementales activos, incluyendo remediación **SonarQube (`45` planes)** | [**Abrir**](./docs/plans/README.md) |
 
 ---
 
