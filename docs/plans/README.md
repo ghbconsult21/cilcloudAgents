@@ -7,8 +7,9 @@
 Espacio centralizado dentro de `cilcloudAgents/docs/plans/` para gestionar planes técnicos accionables del ecosistema **CICLOUD**.
 
 > [!IMPORTANT]
-> **Dinámica de trabajo (Plan Ejecutado = Archivo Eliminado):**
-> Cada plan dentro de sus subcarpetas representa una unidad funcional verificable. Una vez implementados los cambios, validada la pantalla/flujo impactado y confirmado el resultado con las herramientas de calidad, **se elimina el archivo `.md` del plan resuelto** hasta dejar la bandeja limpia.
+> **Dinámica de trabajo (Plan Ejecutado = Archivo Eliminado + Control Estricto de SQL):**
+> 1. Cada plan dentro de sus subcarpetas representa una unidad funcional verificable. Una vez implementados los cambios, validada la pantalla/flujo impactado y confirmado el resultado con las herramientas de calidad, **se elimina el archivo `.md` del plan resuelto** hasta dejar la bandeja limpia.
+> 2. **Scripts de Base de Datos (ejecución exclusiva por el usuario):** el agente **nunca** ejecuta cambios (`DDL`/`DML`) en SQL Server. Si un plan requiere ejecutar algún query o ajuste en base de datos, se debe generar un archivo `.sql` idempotente (indicando si aplica a `GhbClientes` o a las BDs tenant `CICLOUD_*`) para que **tú lo ejecutes directamente** en local y luego en el servidor de producción.
 
 ---
 

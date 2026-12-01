@@ -47,7 +47,8 @@ jq '.total' /tmp/sonar_be.json
 | :-: | :--- | :--- | :---: |
 | **1** | **Cifrado en `UtilCripto.cs` (`S5344`)** | Implementar versión **`v2$`** (`PBKDF2-SHA256`, `100,000` iteraciones y salt aleatorio) con validación dual y migración transparente al iniciar sesión para no bloquear usuarios actuales. | [`SNR-01`](./SNR-01-e2e-seguridad-cripto-v2-login.md) |
 | **2** | **Clases generadas en `DbModel/`** | **Sí corregir** tanto en `CicloudBE/DbModel/` como sincronizando en `CIcloudMapearDatabase` (`MotivoCese.cs` y `RrhhObtenerProgramacionHorarioConsolidadoExcelTotal_SP.cs`). | [`SNR-30`](./SNR-30-be-dbmodel-motivo-cese.md) · [`SNR-40`](./SNR-40-be-reportes-programacion-consolidada-y-sp-dbmodel.md) |
-| **3** | **Orígenes CORS (`S5122`)** | Restringir exclusivamente a `http://localhost:4200` (Dev/QA) y `https://cicloudghb.com` (origen HTTP del portal productivo `https://cicloudghb.com/CicloudV3/#/`). | [`SNR-02`](./SNR-02-e2e-seguridad-cors-origenes.md) |
+| **3** | **Orígenes CORS (`S5122`)** | Restringir exclusivamente a `http://localhost:4200` (Dev/QA), `https://cicloudghb.com` y `https://ghb.com.pe` (Producción). | [`SNR-02`](./SNR-02-e2e-seguridad-cors-origenes.md) |
+| **4** | **Scripts SQL para Producción** | **El agente jamás ejecuta `DDL`/`DML` en SQL Server.** Si algún plan requiere ejecutar un query o ajuste en BD, se genera como archivo independiente en `docs/plans/sonar/sql/SNR-XX-<nombre>.sql` (especificando si va en `GhbClientes` o en cada tenant `CICLOUD_*`) y se pausa para que **el usuario lo ejecute manualmente** en local y en Producción. *(Nota: los 45 planes iniciales —incluido `SNR-01`— se resuelven en código sin requerir scripts SQL).* | Transversal (`SNR-01`..`SNR-45`) |
 
 > [!WARNING]
 > **Regla técnica transversal para `CA1862` en EF Core (`Repository/*.cs`):** nunca pasar `StringComparison.OrdinalIgnoreCase` dentro de `.Where(...)` sobre `IQueryable<T>` de EF Core SQL Server porque falla en tiempo de ejecución (`InvalidOperationException`). En consultas EF Core sobre columnas `CI`, basta quitar `.ToLower()` redundante o ajustar `.editorconfig`; usa `StringComparison.OrdinalIgnoreCase` solo en colecciones en memoria.
@@ -58,10 +59,10 @@ jq '.total' /tmp/sonar_be.json
 
 ```mermaid
 flowchart LR
-    A["1. Abrir SNR-XX.md"] --> B["2. Aplicar cambios BE / FE"]
-    B --> C["3. Probar pantalla impactada"]
+    A["1. Abrir SNR-XX.md"] --> B["2. Aplicar cambios BE / FE\n(+ entregar .sql en sql/ si aplica)"]
+    B --> C["3. Usuario ejecuta .sql (si aplica)\ny valida pantalla"]
     C --> D["4. Ejecutar sonar.sh (total = 0)"]
-    D --> E["5. rm SNR-XX.md"]
+    D --> E["5. rm SNR-XX.md (conservar .sql para Prod)"]
 ```
 
 ---
