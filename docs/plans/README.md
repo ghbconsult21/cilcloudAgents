@@ -17,7 +17,7 @@ Espacio centralizado dentro de `cilcloudAgents/docs/plans/` para gestionar plane
 
 | Carpeta | Propósito | Alcance Inicial | Acceso |
 | :--- | :--- | :--- | :---: |
-| 🛡️ [**`sonar/`**](./sonar/README.md) | Corrección integral de vulnerabilidades, bugs y code smells reportados por SonarQube (`localhost:9000`) | **28 planes** (**533 issues**: `216` Backend + `317` Angular) | [**Abrir Tablero**](./sonar/README.md) |
+| 🛡️ [**`sonar/`**](./sonar/README.md) | Corrección integral de vulnerabilidades, bugs y code smells reportados por SonarQube (`localhost:9000`) | **17 planes** (**488 issues**: `185` Backend + `303` Angular) | [**Abrir Tablero**](./sonar/README.md) |
 
 ---
 
