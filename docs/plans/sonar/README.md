@@ -2,9 +2,9 @@
 
 # 🛡️ Plan Maestro de Corrección SonarQube (`Cicloud_BE` + `Cicloud_Angular`)
 
-<span style="background:#991b1b;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">17 Planes Ejecutables</span> <span style="background:#047857;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">185 Issues Backend</span> <span style="background:#be123c;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">303 Issues Angular</span> <span style="background:#6d28d9;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">488 Issues Totales</span>
+<span style="background:#991b1b;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">8 Planes Ejecutables</span> <span style="background:#047857;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">77 Issues Backend</span> <span style="background:#be123c;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">143 Issues Angular</span> <span style="background:#6d28d9;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">220 Issues Totales</span>
 
-Guía operativa para consultar los resultados de SonarQube (`http://localhost:9000`) y tablero maestro de los **17 planes de corrección**, diseñados por issue atómico o agrupados **End-to-End (`Backend ↔ Frontend`)** por funcionalidad para ejecutar, probar el flujo completo y eliminar cada archivo validado.
+Guía operativa para consultar los resultados de SonarQube (`http://localhost:9000`) y tablero maestro de los **8 planes de corrección**, diseñados por issue atómico o agrupados **End-to-End (`Backend ↔ Frontend`)** por funcionalidad para ejecutar, probar el flujo completo y eliminar cada archivo validado.
 
 ---
 
@@ -46,7 +46,7 @@ jq '.total' /tmp/sonar_be.json
 | # | Tema | Decisión Aprobada | Plan Asociado |
 | :-: | :--- | :--- | :---: |
 | **1** | **Cifrado en `UtilCripto.cs` (`S5344`)** | Implementar versión **`v2$`** (`PBKDF2-SHA256`, `100,000` iteraciones y salt aleatorio) con validación dual y migración transparente al iniciar sesión para no bloquear usuarios actuales. | `SNR-01` (implementado) |
-| **2** | **Clases generadas en `DbModel/`** | **Sí corregir** tanto en `CicloudBE/DbModel/` como sincronizando en `CIcloudMapearDatabase` (`MotivoCese.cs` y `RrhhObtenerProgramacionHorarioConsolidadoExcelTotal_SP.cs`). | [`SNR-30`](./SNR-30-be-dbmodel-motivo-cese.md) · [`SNR-40`](./SNR-40-be-reportes-programacion-consolidada-y-sp-dbmodel.md) |
+| **2** | **Clases generadas en `DbModel/`** | **Sí corregir** tanto en `CicloudBE/DbModel/` como sincronizando en `CIcloudMapearDatabase` (`MotivoCese.cs` ya corregido; `RrhhObtenerProgramacionHorarioConsolidadoExcelTotal_SP.cs` pendiente). | [`SNR-40`](./SNR-40-be-reportes-programacion-consolidada-y-sp-dbmodel.md) |
 | **3** | **Orígenes CORS (`S5122`)** | Restringir exclusivamente a `http://localhost:4200` (Dev/QA), `https://cicloudghb.com` y `https://ghb.com.pe` (Producción). | `SNR-02` (implementado) |
 | **4** | **Scripts SQL para Producción** | **El agente jamás ejecuta `DDL`/`DML` en SQL Server.** Si algún plan requiere ejecutar un query o ajuste en BD, se genera como archivo independiente en `docs/plans/sonar/sql/SNR-XX-<nombre>.sql` (especificando si va en `GhbClientes` o en cada tenant `CICLOUD_*`) y se pausa para que **el usuario lo ejecute manualmente** en local y en Producción. *(Nota: los 45 planes iniciales —incluido `SNR-01`— se resuelven en código sin requerir scripts SQL).* | Transversal (`SNR-07`..`SNR-45`) |
 
@@ -60,27 +60,20 @@ jq '.total' /tmp/sonar_be.json
 ```mermaid
 flowchart LR
     A["1. Abrir SNR-XX.md"] --> B["2. Aplicar cambios BE / FE\n(+ entregar .sql en sql/ si aplica)"]
-    B --> C["3. Usuario ejecuta .sql (si aplica)\ny valida pantalla"]
-    C --> D["4. Ejecutar sonar.sh (total = 0)"]
-    D --> E["5. rm SNR-XX.md (conservar .sql para Prod)"]
+    B --> C["3. Usuario ejecuta .sql (si aplica)"]
+    C --> D["4. Compilar + sonar.sh (total = 0)"]
+    D --> E["5. Entregar checklist y esperar\nconfirmación de pruebas manuales"]
+    E --> F["6. git commit + git push\nde los 3 proyectos"]
+    F --> G["7. rm SNR-XX.md (conservar .sql para Prod)"]
 ```
 
 ---
 
-## 4. 🗂️ Índice de los 17 Planes (`488` Issues Cubiertos al 100 %)
+## 4. 🗂️ Índice de los 8 Planes Pendientes (`220` Issues)
 
 | Plan | Alcance | Sev. Máx. | Issues (`BE`/`FE`) | Funcionalidad Impactada |
 | :--- | :---: | :---: | :---: | :--- |
 | [**`SNR-07`** — Validaciones Nulas y ArgumentNullException en UtilDatatableToListObject](./Revision_posterior/SNR-07-be-util-datatable-mapeo.md) | `Backend (.NET 8)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **3** (`3`/`0`) | Conversión genérica de `DataTable` a listas tipadas usada en reportes dinámicos. |
-| [**`SNR-30`** — Namespace en Entidad DbModel MotivoCese (+ Sync MapearDatabase) y MotivoCeseRepository](./SNR-30-be-dbmodel-motivo-cese.md) | `Backend (.NET 8)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **4** (`4`/`0`) | Entidad EF Core `MotivoCese` en `_CicloudContext` y catálogo de Motivos de Cese de contrato. |
-| [**`SNR-31`** — Namespaces en Dominio PersonType y Repositorios de Género / Tipo Documento](./SNR-31-be-persona-catalogos-tipo-genero-documento.md) | `Backend (.NET 8)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **15** (`15`/`0`) | Catálogos de Tipo de Persona, Género y Tipo de Documento de Identidad (DNI/CE/Pasaporte) usados en el formulario de Persona. |
-| [**`SNR-32`** — Mantenimiento de Personas, Exportación y Carga Masiva Excel (BE + FE)](./SNR-32-e2e-personas-mantenimiento-y-carga-excel.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **40** (`19`/`21`) | Bandeja de Personas (`mant-person`), modal Crear/Editar Persona (`mant-persona-edit`), exportación Excel de personas y carga masiva Excel. |
-| [**`SNR-33`** — Mantenimiento de Empleados, Contratos y Reportes de Colaboradores (BE + FE)](./SNR-33-e2e-empleados-y-contratos.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **45** (`20`/`25`) | Bandeja de Empleados (`mant-empleado`), Historial/Edición de Contratos (`mant-empleado-contract-history`), carga masiva y reportes Excel de colaboradores. |
-| [**`SNR-34`** — Mantenimiento y Edición de Horarios / Turnos (BE + FE)](./SNR-34-e2e-horarios-mantenimiento.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **50** (`7`/`43`) | Catálogo de Horarios (`HorarioController` / `HorarioRepository` ↔ `mant-horario` y modal `mant-horario-edit`). |
-| [**`SNR-35`** — Configuración de Reglas de Programación (BE + FE)](./SNR-35-e2e-configuracion-reglas.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **12** (`3`/`9`) | Pantalla **Configuración de Reglas** (`ConfiguracionReglaController` / `ReglaProgramacionRepository` ↔ `configuracion-reglas`). |
-| [**`SNR-36`** — Gestión de Períodos de Programación (BE + FE)](./SNR-36-e2e-periodo-programacion.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **9** (`3`/`6`) | Apertura, cierre, filtrado y detalle de Períodos de Programación (`PeriodoProgramacion*` ↔ `periodo-programacion-detalle`). |
-| [**`SNR-37`** — Rol de Programación Mensual v2, Validaciones Pre-Carga y Solicitud de Aprobación (BE + FE)](./SNR-37-e2e-programacion-mensual-v2.md) | `E2E (BE ↔ FE)` | <span style="background:#991b1b;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">BLOCKER</span> | **72** (`16`/`56`) | Grilla principal de Programación Mensual (`prog-mensual-v2`), carga de plantilla Excel, modal de validaciones (`validaciones-modal`), mover colaborador y bandeja de solicitud de aprobación mensual. |
-| [**`SNR-38`** — Generación de PDF y Reportes Excel de Programación Mensual (Formato A-I-J y Costeo)](./SNR-38-be-reportes-programacion-mensual-pdf-excel.md) | `Backend (.NET 8)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **21** (`21`/`0`) | Exportación PDF de Programación Mensual (`UtilPdf`) y Excels de Formato A-I-J Programado y Costeo de Guardias Programado. |
 | [**`SNR-39`** — Rol de Programación Consolidada y Récord / Edición por Colaborador (BE + FE)](./SNR-39-e2e-programacion-consolidada-y-record-persona.md) | `E2E (BE ↔ FE)` | <span style="background:#991b1b;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">BLOCKER</span> | **60** (`4`/`56`) | Pantalla **Programación Consolidada** (`prog-consolidado`) y pantalla **Récord de Programación por Persona** (`prog-persona-record` + modal `editar-programacion`). |
 | [**`SNR-40`** — Reportes de Programación Consolidada (TUA SUSALUD, PDF/Excel) y Modelo SP DbModel](./SNR-40-be-reportes-programacion-consolidada-y-sp-dbmodel.md) | `Backend (.NET 8)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **34** (`34`/`0`) | Exportaciones de TUA SUSALUD, Formato de Impresión Consolidado Excel/PDF, Consolidado Unificado, Formato A-I-J Consolidado y Costeo Guardias Consolidado. |
 | [**`SNR-41`** — Mantenimiento de Conceptos de Asistencia (BE + FE)](./SNR-41-e2e-concepto-asistencia.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **10** (`1`/`9`) | Catálogo y formulario de Conceptos de Asistencia (`ConceptoAsistenciaRepository` ↔ `mant-concepto-edit`). |
