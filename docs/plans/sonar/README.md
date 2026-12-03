@@ -2,9 +2,9 @@
 
 # 🛡️ Plan Maestro de Corrección SonarQube (`Cicloud_BE` + `Cicloud_Angular`)
 
-<span style="background:#991b1b;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">34 Planes Ejecutables</span> <span style="background:#047857;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">244 Issues Backend</span> <span style="background:#be123c;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">391 Issues Angular</span> <span style="background:#6d28d9;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">635 Issues Totales</span>
+<span style="background:#991b1b;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">28 Planes Ejecutables</span> <span style="background:#047857;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">216 Issues Backend</span> <span style="background:#be123c;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">317 Issues Angular</span> <span style="background:#6d28d9;color:#ffffff;padding:2px 9px;border-radius:12px;font-size:0.82em;font-weight:700">533 Issues Totales</span>
 
-Guía operativa para consultar los resultados de SonarQube (`http://localhost:9000`) y tablero maestro de los **34 planes de corrección**, diseñados por issue atómico o agrupados **End-to-End (`Backend ↔ Frontend`)** por funcionalidad para ejecutar, probar el flujo completo y eliminar cada archivo validado.
+Guía operativa para consultar los resultados de SonarQube (`http://localhost:9000`) y tablero maestro de los **28 planes de corrección**, diseñados por issue atómico o agrupados **End-to-End (`Backend ↔ Frontend`)** por funcionalidad para ejecutar, probar el flujo completo y eliminar cada archivo validado.
 
 ---
 
@@ -67,17 +67,11 @@ flowchart LR
 
 ---
 
-## 4. 🗂️ Índice de los 34 Planes (`635` Issues Cubiertos al 100 %)
+## 4. 🗂️ Índice de los 28 Planes (`533` Issues Cubiertos al 100 %)
 
 | Plan | Alcance | Sev. Máx. | Issues (`BE`/`FE`) | Funcionalidad Impactada |
 | :--- | :---: | :---: | :---: | :--- |
 | [**`SNR-07`** — Validaciones Nulas y ArgumentNullException en UtilDatatableToListObject](./Revision_posterior/SNR-07-be-util-datatable-mapeo.md) | `Backend (.NET 8)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **3** (`3`/`0`) | Conversión genérica de `DataTable` a listas tipadas usada en reportes dinámicos. |
-| [**`SNR-13`** — Mantenimiento de Roles (BE + FE)](./SNR-13-e2e-roles-mantenimiento.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **16** (`8`/`8`) | Gestión de Roles del sistema (`RoleController` ➔ `IRoleRepository` / `RoleRepository` ↔ `mant-role`). |
-| [**`SNR-14`** — Mantenimiento de Menús (BE + FE)](./SNR-14-e2e-menus-mantenimiento.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **26** (`7`/`19`) | Administración del árbol de opciones de menú (`MenuRepository` ↔ `mant-menu`). |
-| [**`SNR-15`** — Asignación de Permisos Menú por Rol (BE + FE)](./SNR-15-e2e-menu-role-permisos.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **28** (`6`/`22`) | Matriz de asignación Menú–Rol (`MenuRoleRepository` ↔ `mant-menu-role`). |
-| [**`SNR-16`** — Mantenimiento de MicroRedes (BE + FE)](./SNR-16-e2e-microred.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **6** (`1`/`5`) | Bandeja y filtro de MicroRedes (`MicroRedRepository` ↔ `mant-microred`). |
-| [**`SNR-17`** — Mantenimiento de Establecimientos, Categorías y Autocompletado por MicroRed (BE + FE)](./SNR-17-e2e-establecimientos.md) | `E2E (BE ↔ FE)` | <span style="background:#991b1b;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">BLOCKER</span> | **15** (`5`/`10`) | Gestión de Establecimientos, Categorías, configuración Establecimiento–Área y autocompletado por MicroRed (`Establecimiento*` ↔ `mant-establecimiento`). |
-| [**`SNR-18`** — Mantenimiento de Áreas / Servicios (BE + FE)](./SNR-18-e2e-areas.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **11** (`1`/`10`) | Listado y formulario de creación/edición de Áreas (`AreaRepository` ↔ `mant-area` / `mant-area-edit`). |
 | [**`SNR-19`** — Mantenimiento de Actividades Asistenciales/Administrativas (BE + FE)](./SNR-19-e2e-actividades.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **10** (`6`/`4`) | CRUD y filtrado de Actividades (`ActividadRepository` ↔ `mant-actividad`). |
 | [**`SNR-20`** — Filtro de Catálogo en OrganizacionTipoDocumentoRepository](./SNR-20-be-organizacion-tipo-documento.md) | `Backend (.NET 8)` | <span style="background:#374151;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">INFO</span> | **2** (`2`/`0`) | Consulta y filtrado de Tipos de Documento de Organización (`/api/OrganizacionTipoDocumento`). |
 | [**`SNR-21`** — Mantenimiento de Cargos (BE + FE)](./SNR-21-e2e-cargos.md) | `E2E (BE ↔ FE)` | <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.78em;font-weight:700">MAJOR</span> | **11** (`1`/`10`) | Listado, búsqueda y formulario de Cargos (`CargoRepository` ↔ `mant-cargo` / `mant-cargo-edit`). |
