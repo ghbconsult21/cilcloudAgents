@@ -17,7 +17,7 @@ Espacio centralizado dentro de `cilcloudAgents/docs/plans/` para gestionar plane
 
 | Carpeta | Propósito | Alcance Inicial | Acceso |
 | :--- | :--- | :--- | :---: |
-| 🛡️ [**`sonar/`**](./sonar/README.md) | Corrección integral de vulnerabilidades, bugs y code smells reportados por SonarQube (`localhost:9000`) | **8 planes** (**220 issues**: `77` Backend + `143` Angular) | [**Abrir Tablero**](./sonar/README.md) |
+| 🛡️ [**`sonar/`**](./sonar/README.md) | Reducción de código duplicado reportado por SonarQube (`localhost:9000`) | **2 planes** (`DUP-BE`: `13.3%` · `6,385 L` en `127` archivos · `DUP-FE`: `3.2%` · `901 L` en `24` archivos) | [**Abrir Tablero**](./sonar/README.md) |
 
 ---
 
@@ -25,5 +25,5 @@ Espacio centralizado dentro de `cilcloudAgents/docs/plans/` para gestionar plane
 
 ```bash
 # Ver cuántos planes de SonarQube quedan pendientes por ejecutar/validar
-ls -1 /home/flehuar/Proyectos/CICLOUD/cilcloudAgents/docs/plans/sonar/SNR-*.md 2>/dev/null | wc -l
+ls -1 /home/flehuar/Proyectos/CICLOUD/cilcloudAgents/docs/plans/sonar/DUP-*.md 2>/dev/null | wc -l
 ```

@@ -25,6 +25,7 @@ Todo el gobierno de agentes, reglas transversales, skills y documentación parte
 > 3. **Ahorro de tokens:** cumplir estrictamente [`cilcloudAgents/.agents/rules/token-optimization.md`](./.agents/rules/token-optimization.md) (jamás escanear `node_modules/`, `bin/`, `obj/`, `.angular/`, `build/`, `.gradle/`, `package-lock.json`).
 > 4. **Invariantes del ecosistema:** cumplir [`cilcloudAgents/.agents/rules/ecosistema-cicloud.md`](./.agents/rules/ecosistema-cicloud.md).
 > 5. **Base de datos mapeada:** consultar [`cilcloudAgents/docs/01-base-de-datos/README.md`](./docs/01-base-de-datos/README.md) (`CICLOUD_HSP_REG_AYACUCHO` cubre `CICLOUD_RIS_PANGOA` y `CICLOUD_RS_JUNIN`; `GhbClientes` es la BD central) antes de abrir clases en `DbModel/`.
+> 6. **Delegación obligatoria de código a OpenCode (`deepseek/deepseek-flash`):** toda **modificación o implementación de código fuente** (features, bugfixes, refactors, pruebas unitarias y correcciones de SonarQube) se delega a **OpenCode CLI** (`opencode run -m deepseek/deepseek-flash "<prompt acotado>"`). Los modelos de **Gemini / Antigravity** se dedican exclusivamente a **análisis, diagnóstico de causa raíz, arquitectura de software, toma de decisiones (ADRs), planificación, documentación y validación final**.
 
 ---
 
